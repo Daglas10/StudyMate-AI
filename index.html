@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate AI - Smart Learning</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10131c;
+  color: #f5f5f5;
+}
+header {
+  padding: 25px 8%;
+  border-bottom: 1px solid #292e3c;
+  font-size: 24px;
+  font-weight: bold;
+}
+header span { color: #8b7cff; }
+main {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 20px;
+}
+h1 { font-size: 38px; }
+.subtitle { color: #a4a9b8; }
+.card {
+  background: #1b2030;
+  border: 1px solid #30364a;
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 30px;
+}
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 16px;
+  border: 1px solid #414860;
+  border-radius: 8px;
+  background: #111522;
+  color: white;
+  font-size: 16px;
+}
+button {
+  background: #7867ed;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin: 5px;
+}
+button:hover { background: #6251d5; }
+.secondary { background: #343b50; }
+.flashcard {
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.flashcard h2 { font-size: 25px; }
+#answer { color: #b6adff; }
+.counter { color: #a4a9b8; }
+footer {
+  text-align: center;
+  color: #777f91;
+  padding: 35px;
+}
+</style>
+</head>
+<body>
+
+<header>StudyMate <span>AI</span></header>
+
+<main>
+<h1>Learn smarter, not harder.</h1>
+<p class="subtitle">Your personal study space. Create flashcards and improve your learning.</p>
+
+<div class="card">
+<h2>Create a flashcard</h2>
+
+<label>Question</label>
+<input id="questionInput" placeholder="Enter your question...">
+
+<label>Answer</label>
+<textarea id="answerInput" placeholder="Enter the answer..." rows="3"></textarea>
+
+<button onclick="addCard()">Add flashcard</button>
+</div>
+
+<div class="card flashcard">
+<p class="counter" id="counter">No flashcards yet</p>
+<h2 id="question">Create your first flashcard!</h2>
+<h3 id="answer"></h3>
+<button onclick="showAnswer()">Show answer</button>
+<div>
+<button class="secondary" onclick="previousCard()">Previous</button>
+<button class="secondary" onclick="nextCard()">Next</button>
+</div>
+</div>
+</main>
+
+<footer>StudyMate AI — Open-source learning project</footer>
+
+<script>
+let cards = JSON.parse(localStorage.getItem("studyCards") || "[]");
+let current = 0;
+let revealed = false;
+
+function saveCards() {
+  localStorage.setItem("studyCards", JSON.stringify(cards));
+}
+
+function addCard() {
+  const question = document.getElementById("questionInput").value.trim();
+  const answer = document.getElementById("answerInput").value.trim();
+
+  if (!question || !answer) {
+    alert("Please enter both a question and an answer.");
+    return;
+  }
+
+  cards.push({ question, answer });
+  saveCards();
+
+  document.getElementById("questionInput").value = "";
+  document.getElementById("answerInput").value = "";
+
+  current = cards.length - 1;
+  revealed = false;
+  render();
+}
+
+function render() {
+  const question = document.getElementById("question");
+  const answer = document.getElementById("answer");
+  const counter = document.getElementById("counter");
+
+  if (cards.length === 0) {
+    question.textContent = "Create your first flashcard!";
+    answer.textContent = "";
+    counter.textContent = "No flashcards yet";
+    return;
+  }
+
+  question.textContent = cards[current].question;
+  answer.textContent = revealed ? cards[current].answer : "";
+  counter.textContent = `Flashcard ${current + 1} of ${cards.length}`;
+}
+
+function showAnswer() {
+  if (cards.length === 0) return;
+  revealed = !revealed;
+  render();
+}
+
+function nextCard() {
+  if (cards.length === 0) return;
+  current = (current + 1) % cards.length;
+  revealed = false;
+  render();
+}
+
+function previousCard() {
+  if (cards.length === 0) return;
+  current = (current - 1 + cards.length) % cards.length;
+  revealed = false;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
