@@ -4,176 +4,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyMate AI - Smart Learning</title>
+<title>StudyMate AI</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+  --bg:#0d1020;
+  --panel:#171c30;
+  --border:#2a3149;
+  --text:#f4f5ff;
+  --muted:#929bb5;
+  --accent:#8978ff;
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10131c;
-  color: #f5f5f5;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
 header {
-  padding: 25px 8%;
-  border-bottom: 1px solid #292e3c;
-  font-size: 24px;
-  font-weight: bold;
+  height:75px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
 }
-header span { color: #8b7cff; }
-main {
-  max-width: 850px;
-  margin: 60px auto;
-  padding: 20px;
+.logo {font-size:23px;font-weight:800}
+.logo span {color:var(--accent)}
+header small {color:var(--muted)}
+.layout {display:flex;min-height:calc(100vh - 75px)}
+nav {
+  width:225px;
+  padding:28px 17px;
+  border-right:1px solid var(--border);
+  flex-shrink:0;
 }
-h1 { font-size: 38px; }
-.subtitle { color: #a4a9b8; }
-.card {
-  background: #1b2030;
-  border: 1px solid #30364a;
-  border-radius: 16px;
-  padding: 30px;
-  margin-top: 30px;
+nav button {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-bottom:9px;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:15px;
 }
-input, textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0 16px;
-  border: 1px solid #414860;
-  border-radius: 8px;
-  background: #111522;
-  color: white;
-  font-size: 16px;
+nav button.active,nav button:hover {
+  background:#272442;
+  color:white;
 }
-button {
-  background: #7867ed;
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 15px;
-  margin: 5px;
+main {flex:1;padding:40px 5%;max-width:1200px}
+h1 {font-size:31px;margin:0 0 9px}
+.muted {color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:17px;
+  margin:30px 0;
 }
-button:hover { background: #6251d5; }
-.secondary { background: #343b50; }
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  margin-bottom:20px;
+}
+.stat {font-size:32px;font-weight:800;margin:15px 0 5px}
+.stat-label {color:var(--muted);font-size:14px}
+input,textarea {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0 17px;
+  background:#0f1425;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  font-size:15px;
+}
+button.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 19px;
+  cursor:pointer;
+  font-weight:600;
+}
+button.secondary {
+  background:#303650;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  cursor:pointer;
+  margin:5px;
+}
+button.danger {
+  background:#492c3b;
+  color:#ffb1c2;
+  border:0;
+  border-radius:8px;
+  padding:9px 13px;
+  cursor:pointer;
+}
+button:disabled {opacity:.4;cursor:not-allowed}
 .flashcard {
-  text-align: center;
-  min-height: 180px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
 }
-.flashcard h2 { font-size: 25px; }
-#answer { color: #b6adff; }
-.counter { color: #a4a9b8; }
-footer {
-  text-align: center;
-  color: #777f91;
-  padding: 35px;
+.flashcard h2 {font-size:25px;line-height:1.5}
+.flashcard p {color:var(--muted)}
+.list-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+}
+.list-item:last-child {border:0}
+.hidden {display:none!important}
+.option {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#101528;
+  color:white;
+  text-align:left;
+  cursor:pointer;
+}
+.option:hover {border-color:var(--accent)}
+.badge {color:#b6aaff;font-size:13px}
+@media(max-width:700px) {
+  .layout {display:block}
+  nav {
+    width:100%;
+    display:flex;
+    overflow-x:auto;
+    padding:10px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  nav button {min-width:105px;text-align:center;margin:0 4px}
+  main {padding:28px 18px}
+  header {padding:0 18px}
 }
 </style>
 </head>
 <body>
 
-<header>StudyMate <span>AI</span></header>
+<header>
+  <div class="logo">StudyMate <span>AI</span></div>
+  <small>Smart learning platform</small>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
+  <button onclick="showPage('flashcards',this)">▤ Flashcards</button>
+  <button onclick="showPage('study',this)">◉ Study Mode</button>
+  <button onclick="showPage('quiz',this)">✎ Quiz</button>
+</nav>
 
 <main>
-<h1>Learn smarter, not harder.</h1>
-<p class="subtitle">Your personal study space. Create flashcards and improve your learning.</p>
 
-<div class="card">
-<h2>Create a flashcard</h2>
+<section id="dashboard">
+  <h1>Welcome to StudyMate!</h1>
+  <p class="muted">Your personal space for smarter learning.</p>
 
-<label>Question</label>
-<input id="questionInput" placeholder="Enter your question...">
+  <div class="grid">
+    <div class="panel">
+      <div class="stat" id="totalCards">0</div>
+      <div class="stat-label">Total flashcards</div>
+    </div>
+    <div class="panel">
+      <div class="stat" id="totalSets">0</div>
+      <div class="stat-label">Study materials</div>
+    </div>
+    <div class="panel">
+      <div class="stat">∞</div>
+      <div class="stat-label">Learning possibilities</div>
+    </div>
+  </div>
 
-<label>Answer</label>
-<textarea id="answerInput" placeholder="Enter the answer..." rows="3"></textarea>
+  <div class="panel">
+    <h2>Get started</h2>
+    <p class="muted">Create your first flashcards and start learning.</p>
+    <button class="action" onclick="showPage('flashcards')">Create flashcards →</button>
+  </div>
 
-<button onclick="addCard()">Add flashcard</button>
-</div>
+  <div class="panel">
+    <h2>Recent flashcards</h2>
+    <div id="recentCards" class="muted">No flashcards yet.</div>
+  </div>
+</section>
 
-<div class="card flashcard">
-<p class="counter" id="counter">No flashcards yet</p>
-<h2 id="question">Create your first flashcard!</h2>
-<h3 id="answer"></h3>
-<button onclick="showAnswer()">Show answer</button>
-<div>
-<button class="secondary" onclick="previousCard()">Previous</button>
-<button class="secondary" onclick="nextCard()">Next</button>
-</div>
-</div>
+<section id="flashcards" class="hidden">
+  <h1>Flashcards</h1>
+  <p class="muted">Create and manage your learning materials.</p>
+
+  <div class="panel">
+    <h2>Create a flashcard</h2>
+    <label>Question</label>
+    <input id="questionInput" placeholder="Enter your question...">
+    <label>Answer</label>
+    <textarea id="answerInput" rows="3" placeholder="Enter the answer..."></textarea>
+    <button class="action" onclick="addCard()">+ Add flashcard</button>
+  </div>
+
+  <div class="panel">
+    <h2>Your flashcards</h2>
+    <input id="searchInput" placeholder="Search flashcards..." oninput="renderCards()">
+    <div id="cardList"></div>
+  </div>
+</section>
+
+<section id="study" class="hidden">
+  <h1>Study Mode</h1>
+  <p class="muted">Practice your knowledge one card at a time.</p>
+
+  <div class="panel flashcard">
+    <p id="studyCounter">0 / 0</p>
+    <h2 id="studyQuestion">Add flashcards to begin.</h2>
+    <h3 id="studyAnswer" class="badge"></h3>
+    <button class="action" onclick="revealAnswer()">Reveal answer</button>
+    <div style="margin-top:20px">
+      <button class="secondary" onclick="changeStudy(-1)">← Previous</button>
+      <button class="secondary" onclick="changeStudy(1)">Next →</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="hidden">
+  <h1>Knowledge Quiz</h1>
+  <p class="muted">Test yourself using your flashcards.</p>
+  <div class="panel">
+    <div id="quizContent">
+      <h2>Ready to test yourself?</h2>
+      <p class="muted">The quiz uses your saved flashcards.</p>
+      <button class="action" onclick="startQuiz()">Start quiz →</button>
+    </div>
+  </div>
+</section>
+
 </main>
-
-<footer>StudyMate AI — Open-source learning project</footer>
+</div>
 
 <script>
 let cards = JSON.parse(localStorage.getItem("studyCards") || "[]");
-let current = 0;
-let revealed = false;
+let studyIndex = 0;
+let answerVisible = false;
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
 
-function saveCards() {
-  localStorage.setItem("studyCards", JSON.stringify(cards));
+function save() {
+  localStorage.setItem("studyCards",JSON.stringify(cards));
+  updateDashboard();
+  renderCards();
+}
+
+function showPage(id,button) {
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  if(id==="study") renderStudy();
+  if(id==="flashcards") renderCards();
 }
 
 function addCard() {
-  const question = document.getElementById("questionInput").value.trim();
-  const answer = document.getElementById("answerInput").value.trim();
-
-  if (!question || !answer) {
+  let q=document.getElementById("questionInput").value.trim();
+  let a=document.getElementById("answerInput").value.trim();
+  if(!q||!a) {
     alert("Please enter both a question and an answer.");
     return;
   }
-
-  cards.push({ question, answer });
-  saveCards();
-
-  document.getElementById("questionInput").value = "";
-  document.getElementById("answerInput").value = "";
-
-  current = cards.length - 1;
-  revealed = false;
-  render();
+  cards.push({question:q,answer:a});
+  document.getElementById("questionInput").value="";
+  document.getElementById("answerInput").value="";
+  save();
+  alert("Flashcard added successfully!");
 }
 
-function render() {
-  const question = document.getElementById("question");
-  const answer = document.getElementById("answer");
-  const counter = document.getElementById("counter");
+function deleteCard(i) {
+  if(!confirm("Delete this flashcard?")) return;
+  cards.splice(i,1);
+  studyIndex=0;
+  save();
+  renderStudy();
+}
 
-  if (cards.length === 0) {
-    question.textContent = "Create your first flashcard!";
-    answer.textContent = "";
-    counter.textContent = "No flashcards yet";
+function renderCards() {
+  let list=document.getElementById("cardList");
+  if(!list) return;
+  let term=(document.getElementById("searchInput")?.value||"").toLowerCase();
+  let filtered=cards.map((c,i)=>({...c,index:i})).filter(c=>
+    c.question.toLowerCase().includes(term)||
+    c.answer.toLowerCase().includes(term)
+  );
+  list.innerHTML=filtered.length ? "" : '<p class="muted">No flashcards found.</p>';
+  filtered.forEach(c=>{
+    let item=document.createElement("div");
+    item.className="list-item";
+    let info=document.createElement("div");
+    let question=document.createElement("strong");
+    question.textContent=c.question;
+    let answer=document.createElement("p");
+    answer.className="muted";
+    answer.textContent=c.answer;
+    info.append(question,answer);
+    let del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+    del.onclick=()=>deleteCard(c.index);
+    item.append(info,del);
+    list.append(item);
+  });
+}
+
+function updateDashboard() {
+  document.getElementById("totalCards").textContent=cards.length;
+  document.getElementById("totalSets").textContent=cards.length ? 1 : 0;
+  let recent=document.getElementById("recentCards");
+  recent.innerHTML="";
+  if(!cards.length) {
+    recent.textContent="No flashcards yet.";
     return;
   }
-
-  question.textContent = cards[current].question;
-  answer.textContent = revealed ? cards[current].answer : "";
-  counter.textContent = `Flashcard ${current + 1} of ${cards.length}`;
+  cards.slice(-3).reverse().forEach(c=>{
+    let p=document.createElement("p");
+    p.textContent="• "+c.question;
+    recent.append(p);
+  });
 }
 
-function showAnswer() {
-  if (cards.length === 0) return;
-  revealed = !revealed;
-  render();
+function renderStudy() {
+  let q=document.getElementById("studyQuestion");
+  let a=document.getElementById("studyAnswer");
+  if(!cards.length) {
+    q.textContent="Add flashcards to begin.";
+    a.textContent="";
+    document.getElementById("studyCounter").textContent="0 / 0";
+    return;
+  }
+  studyIndex=(studyIndex+cards.length)%cards.length;
+  q.textContent=cards[studyIndex].question;
+  a.textContent=answerVisible?cards[studyIndex].answer:"";
+  document.getElementById("studyCounter").textContent=
+    (studyIndex+1)+" / "+cards.length;
 }
 
-function nextCard() {
-  if (cards.length === 0) return;
-  current = (current + 1) % cards.length;
-  revealed = false;
-  render();
+function revealAnswer() {
+  if(!cards.length) return;
+  answerVisible=!answerVisible;
+  renderStudy();
 }
 
-function previousCard() {
-  if (cards.length === 0) return;
-  current = (current - 1 + cards.length) % cards.length;
-  revealed = false;
-  render();
+function changeStudy(direction) {
+  if(!cards.length) return;
+  studyIndex=(studyIndex+direction+cards.length)%cards.length;
+  answerVisible=false;
+  renderStudy();
 }
 
-render();
+function startQuiz() {
+  if(cards.length<2) {
+    document.getElementById("quizContent").textContent=
+      "Please create at least 2 flashcards to start a quiz.";
+    return;
+  }
+  quizQuestions=[...cards].sort(()=>Math.random()-.5);
+  quizIndex=0;
+  quizScore=0;
+  quizAnswered=false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  let area=document.getElementById("quizContent");
+  if(quizIndex>=quizQuestions.length) {
+    area.innerHTML="";
+    let title=document.createElement("h2");
+    title.textContent="Quiz completed!";
+    let score=document.createElement("p");
+    score.textContent="Your score: "+quizScore+" / "+quizQuestions.length;
+    let again=document.createElement("button");
+    again.className="action";
+    again.textContent="Try again";
+    again.onclick=startQuiz;
+    area.append(title,score,again);
+    return;
+  }
+  let card=quizQuestions[quizIndex];
+  area.innerHTML="";
+  let count=document.createElement("p");
+  count.className="badge";
+  count.textContent="Question "+(quizIndex+1)+" of "+quizQuestions.length;
+  let question=document.createElement("h2");
+  question.textContent=card.question;
+  area.append(count,question);
+
+  let options=[card.answer];
+  let others=cards.filter(c=>c.answer!==card.answer).map(c=>c.answer);
+  others.sort(()=>Math.random()-.5);
+  options.push(...others.slice(0,3));
+  options.sort(()=>Math.random()-.5);
+
+  options.forEach(option=>{
+    let btn=document.createElement("button");
+    btn.className="option";
+    btn.textContent=option;
+    btn.onclick=()=>{
+      if(quizAnswered) return;
+      quizAnswered=true;
+      let feedback=document.createElement("p");
+      feedback.textContent=option===card.answer?"Correct!":"Not quite. Correct answer: "+card.answer;
+      feedback.style.color=option===card.answer?"#8ee5b1":"#ffadbd";
+      if(option===card.answer) quizScore++;
+      area.append(feedback);
+      let next=document.createElement("button");
+      next.className="action";
+      next.textContent=quizIndex===quizQuestions.length-1?"See results":"Next question";
+      next.onclick=()=>{quizIndex++;quizAnswered=false;renderQuiz();};
+      area.append(next);
+      area.querySelectorAll(".option").forEach(b=>b.disabled=true);
+    };
+    area.append(btn);
+  });
+}
+
+updateDashboard();
+renderCards();
+renderStudy();
 </script>
 
 </body>
